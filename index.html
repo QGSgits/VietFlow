@@ -145,40 +145,6 @@
             placeholder="Nhập bản dịch tiếng Anh của bạn tại đây... (Nhấn Ctrl + Enter để chấm điểm bằng AI)"
           ></textarea>
 
-          <div class="quick-hints-section">
-            <div class="quick-hints-toolbar">
-              <span class="quick-hints-label">Từ gợi ý <small>(nhấn để chèn ngay)</small>:</span>
-              <div class="quick-hints-actions">
-                <div class="elastic-dropdown">
-                  <button
-                    id="hintsDetailBtn"
-                    class="btn btn-sm btn-outline"
-                    type="button"
-                    aria-haspopup="true"
-                    aria-expanded="false"
-                  >
-                    <span>Bảng chi tiết</span>
-                    <span aria-hidden="true">▴</span>
-                  </button>
-                  <div id="hintsDetailPopup" class="elastic-popover hints-detail-popup" role="dialog" aria-label="Chi tiết từ gợi ý">
-                    <div class="hints-detail-header">
-                      <strong>Từ &amp; cụm từ gợi ý</strong>
-                      <span class="muted-small">Nhấn vào thẻ để chèn tại vị trí con trỏ</span>
-                    </div>
-                    <div id="hintsList" class="hints-grid"></div>
-                  </div>
-                </div>
-                <button id="toggleHintsBtn" class="btn btn-sm btn-ghost" type="button">Ẩn</button>
-              </div>
-            </div>
-
-            <div id="hintsWrap" class="collapse-wrap">
-              <div class="collapse-inner">
-                <div id="quickHintsList" class="quick-hints-strip"></div>
-              </div>
-            </div>
-          </div>
-
           <div class="editor-footer">
             <div class="save-status" id="saveStatusText">Chưa có bản lưu</div>
             <div class="editor-actions">

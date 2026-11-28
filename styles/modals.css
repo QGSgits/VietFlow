@@ -360,7 +360,8 @@
   .workspace {
     grid-template-columns: 1fr;
   }
-  .source-panel {
+  .source-panel,
+  .editor-panel {
     position: static;
     max-height: none;
     padding: 22px;

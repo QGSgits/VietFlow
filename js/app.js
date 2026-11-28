@@ -27,7 +27,6 @@ const state = {
   currentRecord: null,
   currentEvaluation: null,
   activeVersionTab: 'corrected',
-  hintsVisible: true,
   showingReference: false,
   apiKey: initialSettings.apiKey,
   model: initialSettings.model,
@@ -49,9 +48,7 @@ function cacheElements() {
     'statusMenuPopup', 'searchInput', 'lessonStrip',
     'workspaceSection', 'lessonMeta', 'lessonTitle', 'sourceWordBadge',
     'vietnameseContent', 'inlineHintPopup', 'inlineHintVi', 'inlineHintPos',
-    'inlineHintEn', 'inlineHintNote', 'inlineHintInsertBtn',
-    'toggleHintsBtn', 'hintsWrap', 'quickHintsList', 'hintsDetailBtn',
-    'hintsDetailPopup', 'hintsList', 'toggleRefBtn',
+    'inlineHintEn', 'inlineHintNote', 'inlineHintInsertBtn', 'toggleRefBtn',
     'translationWordBadge', 'translationInput', 'saveStatusText',
     'saveDraftBtn', 'evaluateBtn', 'alertBox',
     'evaluationPanel', 'overallScoreCircle', 'cefrBadge', 'evalModelMeta',
@@ -480,38 +477,29 @@ function renderSelectedLesson() {
   state.showingReference = false;
   renderSourceReadingContent(lesson);
   hideInlineHintPopup();
+  syncEditorPanelHeight();
+}
 
-  const hints = lesson.hints || [];
-  el.quickHintsList.innerHTML = hints
-    .map((hint, idx) => {
-      const insertEn = hint.en.split('/')[0].trim();
-      return `
-        <button
-          type="button"
-          class="quick-hint-chip"
-          style="--i: ${idx}"
-          data-insert="${escapeHtml(insertEn)}"
-          title="${escapeHtml(hint.note || hint.en)}"
-        >
-          <span class="quick-hint-vi">${escapeHtml(hint.vi)}</span>
-          <span class="quick-hint-arrow">→</span>
-          <span class="quick-hint-en">${escapeHtml(insertEn)}</span>
-        </button>
-      `;
-    })
-    .join('');
+function syncEditorPanelHeight() {
+  const sourcePanel = document.querySelector('.source-panel');
+  const editorPanel = document.querySelector('.editor-panel');
+  if (!sourcePanel || !editorPanel) return;
 
-  el.hintsList.innerHTML = hints
-    .map(
-      (hint, idx) => `
-      <button type="button" class="hint-card" style="--i: ${idx}" data-insert="${escapeHtml(hint.en.split('/')[0].trim())}" title="Nhấn để chèn vào khung dịch">
-        <div class="hint-vi">${escapeHtml(hint.vi)}</div>
-        <div class="hint-en">${escapeHtml(hint.en)}</div>
-        <div class="hint-meta">${escapeHtml(hint.pos || '')}${hint.note ? ` • ${escapeHtml(hint.note)}` : ''}</div>
-      </button>
-    `
-    )
-    .join('');
+  if (window.innerWidth <= 960) {
+    editorPanel.style.minHeight = '';
+    return;
+  }
+
+  requestAnimationFrame(() => {
+    if (window.innerWidth <= 960) {
+      editorPanel.style.minHeight = '';
+      return;
+    }
+    const targetHeight = Math.round(sourcePanel.offsetHeight);
+    if (targetHeight > 0) {
+      editorPanel.style.minHeight = `${targetHeight}px`;
+    }
+  });
 }
 
 function updateTranslationWordCount() {
@@ -1032,7 +1020,7 @@ function closeLessonPickerModal() {
 function bindInteractiveBounce() {
   const interactiveSelector = [
     '.btn', '.icon-btn', '.lesson-picker-trigger', '.topic-scroll-btn', '.topic-tab', '.pill', '.lesson-chip',
-    '.quick-hint-chip', '.hint-card', '.inline-hint-mark', '.history-item', '.history-delete-btn', '.version-tab',
+    '.inline-hint-mark', '.history-item', '.history-delete-btn', '.version-tab',
     '.elastic-trigger', '.elastic-menu-item', '.select-input',
     '.metric-item', '.issue-item', '.score-circle', '.badge', '.word-badge'
   ].join(', ');
@@ -1114,7 +1102,14 @@ function bindEvents() {
     syncLiquidIndicator(el.feedbackTypeGroup, '.pill.active', { animate: false });
     syncLiquidIndicator(document.querySelector('.version-tabs'), '.version-tab.active', { animate: false });
     updateTopicScrollControls();
+    syncEditorPanelHeight();
   });
+
+  const sourcePanel = document.querySelector('.source-panel');
+  if (sourcePanel && typeof ResizeObserver === 'function') {
+    const ro = new ResizeObserver(syncEditorPanelHeight);
+    ro.observe(sourcePanel);
+  }
 
   attachElasticMenu({
     trigger: el.statusDropdownBtn,
@@ -1136,32 +1131,6 @@ function bindEvents() {
     if (!chip) return;
     selectLesson(chip.dataset.lessonId);
     closeLessonPickerModal();
-  });
-
-  const hintsDetailController = attachElasticMenu({
-    trigger: el.hintsDetailBtn,
-    popup: el.hintsDetailPopup,
-    centerX: false,
-    direction: 'up',
-    travel: 20
-  });
-
-  el.toggleHintsBtn.addEventListener('click', () => {
-    state.hintsVisible = !state.hintsVisible;
-    el.hintsWrap.classList.toggle('is-collapsed', !state.hintsVisible);
-    el.toggleHintsBtn.textContent = state.hintsVisible ? 'Ẩn' : 'Hiện';
-  });
-
-  el.quickHintsList.addEventListener('click', (e) => {
-    const chip = e.target.closest('.quick-hint-chip');
-    if (chip) insertEnglishHint(chip.dataset.insert);
-  });
-
-  el.hintsList.addEventListener('click', (e) => {
-    const card = e.target.closest('.hint-card');
-    if (!card) return;
-    insertEnglishHint(card.dataset.insert);
-    hintsDetailController?.setOpen(false);
   });
 
   el.vietnameseContent.addEventListener('click', (e) => {

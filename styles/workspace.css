@@ -508,6 +508,14 @@
 .editor-panel {
   position: relative;
   z-index: 10;
+  display: flex;
+  flex-direction: column;
+  padding: clamp(12px, 1.8vh, 22px) clamp(16px, 1.8vw, 22px);
+}
+
+.editor-panel .panel-header {
+  flex-shrink: 0;
+  margin-bottom: clamp(8px, 1.2vh, 14px);
 }
 
 .right-column {
@@ -723,188 +731,6 @@
   margin-bottom: 10px;
 }
 
-/* Quick Hints Strip inside Editor */
-.quick-hints-section {
-  background: var(--bg);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
-  padding: 9px 11px;
-  margin-top: 12px;
-}
-
-.quick-hints-toolbar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  flex-wrap: wrap;
-}
-
-.quick-hints-label {
-  font-size: 0.82rem;
-  font-weight: 700;
-  color: var(--text);
-}
-.quick-hints-label small {
-  font-weight: 500;
-  color: var(--muted);
-}
-
-.quick-hints-actions {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.quick-hints-strip {
-  display: flex;
-  flex-wrap: nowrap;
-  gap: 7px;
-  padding: 8px 2px 6px;
-  overflow-x: auto;
-  overflow-y: hidden;
-  scroll-behavior: smooth;
-}
-
-.quick-hint-chip {
-  position: relative;
-  flex: 0 0 auto;
-  white-space: nowrap;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 6px 11px;
-  border-radius: 999px;
-  border: 1px solid var(--border);
-  background: var(--surface-2);
-  color: var(--text);
-  font-size: 0.79rem;
-  cursor: pointer;
-  animation: liquidPopIn 0.4s var(--ios-spring) both;
-  animation-delay: calc(var(--i, 0) * 24ms);
-  transition:
-    transform 0.42s var(--ios-spring),
-    border-color 0.2s var(--ios-fluid),
-    background-color 0.2s var(--ios-fluid);
-}
-
-.quick-hint-chip:hover {
-  border-color: var(--primary);
-  background: var(--surface-3);
-  transform: translateY(-1px);
-}
-
-.quick-hint-vi {
-  color: var(--muted);
-  font-weight: 600;
-}
-
-.quick-hint-arrow {
-  color: var(--border-strong);
-}
-
-.quick-hint-en {
-  color: var(--primary-text);
-  font-weight: 700;
-}
-
-.hints-detail-popup {
-  top: auto;
-  bottom: calc(100% + 10px);
-  right: 0;
-  left: auto;
-  width: min(460px, 88vw);
-  max-height: 360px;
-  overflow-y: auto;
-  padding: 14px;
-  transform-origin: bottom right;
-}
-
-.hints-detail-header {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 8px;
-  margin-bottom: 10px;
-}
-
-/* Collapse & Hints Grid */
-.collapse-wrap {
-  display: grid;
-  grid-template-rows: 1fr;
-  opacity: 1;
-  transform: translateY(0) scaleY(1);
-  transform-origin: top;
-  transition:
-    grid-template-rows 0.48s var(--ios-spring),
-    opacity 0.3s var(--ios-fluid),
-    transform 0.46s var(--ios-spring);
-}
-
-.collapse-wrap.is-collapsed {
-  grid-template-rows: 0fr;
-  opacity: 0;
-  transform: translateY(-6px) scaleY(0.96);
-  pointer-events: none;
-}
-
-.collapse-inner {
-  overflow: hidden;
-  padding: 2px 0;
-}
-
-.hints-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
-  gap: 9px;
-}
-
-.hint-card {
-  position: relative;
-  overflow: hidden;
-  border: 1px solid var(--border);
-  background: var(--surface-2);
-  border-radius: var(--radius-sm);
-  padding: 10px 12px;
-  cursor: pointer;
-  text-align: left;
-  animation: liquidPopIn 0.44s var(--ios-spring) both;
-  animation-delay: calc(var(--i, 0) * 28ms);
-  transition:
-    transform 0.46s var(--ios-spring),
-    border-color 0.22s var(--ios-fluid),
-    background-color 0.22s var(--ios-fluid);
-}
-
-.hint-card:hover {
-  transform: translateY(-2px) scale(1.015);
-  border-color: var(--primary);
-  background: var(--surface-3);
-}
-.hint-card:active {
-  transform: scale(0.94);
-  transition-duration: 0.1s;
-}
-
-.hint-vi {
-  font-weight: 700;
-  font-size: 0.88rem;
-  color: var(--text);
-}
-
-.hint-en {
-  font-size: 0.84rem;
-  color: var(--primary-text);
-  font-weight: 600;
-  margin-top: 2px;
-}
-
-.hint-meta {
-  font-size: 0.75rem;
-  color: var(--muted);
-  margin-top: 2px;
-}
-
 .reference-block {
   flex: 0 0 auto;
   margin-top: clamp(10px, 1.4vh, 16px);
@@ -915,6 +741,7 @@
 /* Editor */
 .translation-textarea {
   width: 100%;
+  flex: 1 1 auto;
   min-height: 225px;
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
@@ -932,7 +759,8 @@
 }
 
 .editor-footer {
-  margin-top: 13px;
+  flex-shrink: 0;
+  margin-top: clamp(10px, 1.4vh, 14px);
   display: flex;
   align-items: center;
   justify-content: space-between;
