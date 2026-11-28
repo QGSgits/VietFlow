@@ -1,0 +1,18 @@
+{
+  "name": "vietflow",
+  "version": "1.0.0",
+  "description": "VietFlow — Web app tĩnh luyện dịch Việt - Anh theo chủ đề (A2-B2) triển khai trực tiếp trên GitHub Pages, lưu tiến độ trên localStorage, đánh giá bằng Google AI Studio và nhận Feedback qua Google Apps Script.",
+  "scripts": {
+    "start": "node -e \"const http=require('http'),fs=require('fs'),path=require('path'),r=process.cwd(),m={'.html':'text/html;charset=utf-8','.css':'text/css;charset=utf-8','.js':'application/javascript;charset=utf-8','.json':'application/json;charset=utf-8','.jpg':'image/jpeg','.jpeg':'image/jpeg','.png':'image/png','.svg':'image/svg+xml'};http.createServer((q,s)=>{const u=decodeURIComponent((q.url||'/').split('?')[0]);const f=path.resolve(r,'.'+(u==='/'?'/index.html':u));if(f!==r&&!f.startsWith(r+path.sep)){s.writeHead(403);return s.end('403');}fs.readFile(f,(e,d)=>{if(e){s.writeHead(404);return s.end('404');}s.writeHead(200,{'Content-Type':m[path.extname(f)]||'application/octet-stream'});s.end(d);});}).listen(process.env.PORT||3000,()=>console.log('http://localhost:'+(process.env.PORT||3000)));\"",
+    "test": "node --test tests/app.test.js"
+  },
+  "keywords": [
+    "vietnamese",
+    "english",
+    "translation",
+    "github-pages",
+    "gemini",
+    "ai-studio"
+  ],
+  "license": "MIT"
+}

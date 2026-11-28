@@ -1,0 +1,384 @@
+/* Modals driven by Physics Spring Simulation */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(5, 7, 12, 0.72);
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  z-index: 50;
+  opacity: 0;
+}
+
+.modal-card {
+  width: 100%;
+  max-width: 520px;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: 24px;
+  overflow: hidden;
+  transform-origin: center center;
+  will-change: transform;
+}
+
+.modal-wide {
+  max-width: 740px;
+}
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--border);
+}
+.modal-header h2 {
+  margin: 0;
+  font-size: 1.08rem;
+}
+
+.modal-body {
+  padding: 20px;
+  max-height: 75vh;
+  overflow-y: auto;
+}
+
+.ai-key-guide {
+  margin: 0;
+  line-height: 1.55;
+}
+
+.ai-key-guide a {
+  color: var(--primary-text);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.ai-key-guide a:hover {
+  color: #5eead4;
+}
+
+.youtube-guide-row {
+  margin-top: 10px;
+}
+
+.btn-youtube {
+  background: rgba(255, 0, 51, 0.12);
+  border-color: rgba(255, 0, 51, 0.38);
+  color: #fecdd3;
+  text-decoration: none;
+}
+
+.btn-youtube:hover:not(:disabled) {
+  background: rgba(255, 0, 51, 0.22);
+  border-color: rgba(255, 77, 109, 0.72);
+  color: #ffffff;
+}
+
+.youtube-icon {
+  flex-shrink: 0;
+  display: block;
+}
+
+/* Welcome Coach Mark */
+.coach-mark-card {
+  max-width: 500px;
+  border-color: rgba(20, 184, 166, 0.45);
+  box-shadow: 0 28px 64px rgba(0, 0, 0, 0.62);
+}
+
+.coach-mark-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.coach-mark-intro {
+  margin: 0 0 12px;
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: var(--text);
+}
+
+.coach-mark-steps {
+  margin: 0 0 16px;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 0.86rem;
+  color: var(--muted);
+}
+
+.coach-mark-steps strong {
+  color: var(--text);
+}
+
+.coach-mark-cta {
+  margin-top: 6px;
+}
+
+.coach-mark-footer {
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.coach-mark-checkbox {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--muted);
+  cursor: pointer;
+  user-select: none;
+}
+
+.coach-mark-checkbox input[type="checkbox"] {
+  accent-color: var(--primary);
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+}
+
+.modal-footer {
+  padding: 13px 20px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  justify-content: flex-end;
+}
+
+.field-label {
+  display: block;
+  margin-top: 14px;
+  margin-bottom: 6px;
+  font-size: 0.86rem;
+  font-weight: 600;
+}
+
+.input-with-action {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.input-with-action .text-input {
+  flex: 1;
+}
+.input-with-action .model-dropdown {
+  flex: 1;
+  min-width: 0;
+}
+
+.model-dropdown-trigger {
+  width: 100%;
+  min-width: 0;
+}
+
+.model-dropdown-label {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-align: left;
+}
+
+.model-menu-popup {
+  top: auto;
+  bottom: calc(100% + 10px);
+  left: 0;
+  right: 0;
+  width: 100%;
+  min-width: 0;
+  max-height: 230px;
+  overflow-y: auto;
+  transform-origin: bottom center;
+}
+
+.model-menu-item-text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.modal-picker {
+  max-width: 1060px;
+}
+
+.picker-modal-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.picker-modal-body {
+  padding: 16px 20px 20px;
+  max-height: 82vh;
+}
+
+.picker-modal-body .tabs-section {
+  background: var(--surface-2);
+  margin-bottom: 14px;
+}
+
+/* Feedback Modal */
+.feedback-top-label {
+  margin-top: 0;
+}
+
+.feedback-type-pills {
+  margin-top: 4px;
+  flex-wrap: wrap;
+}
+
+.feedback-context-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 14px;
+  font-size: 0.84rem;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.feedback-context-row input[type="checkbox"] {
+  accent-color: var(--primary);
+  width: 15px;
+  height: 15px;
+  cursor: pointer;
+}
+
+.feedback-char-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.feedback-textarea {
+  resize: vertical;
+  min-height: 98px;
+  line-height: 1.55;
+}
+
+.feedback-image-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+}
+
+.feedback-previews {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+}
+
+.feedback-preview-item {
+  position: relative;
+  width: 92px;
+  height: 70px;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid var(--border-strong);
+  background: var(--surface-2);
+  animation: liquidPopIn 0.36s var(--ios-spring);
+}
+
+.feedback-preview-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.feedback-preview-remove {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(11, 15, 23, 0.85);
+  color: #fff;
+  font-size: 0.72rem;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.feedback-preview-remove:hover {
+  background: #ef4444;
+}
+
+.hp-field {
+  position: absolute;
+  left: -9999px;
+  opacity: 0;
+  pointer-events: none;
+  height: 0;
+  width: 0;
+}
+
+@media (max-width: 960px) {
+  .topbar-alert {
+    position: fixed;
+    top: 64px;
+    left: 16px;
+    right: 16px;
+    width: fit-content;
+    max-width: calc(100vw - 32px);
+    margin: 0 auto;
+    z-index: 35;
+    white-space: normal;
+    text-align: center;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.48);
+  }
+  .topbar-left {
+    gap: 8px;
+  }
+  .app-logo {
+    width: 38px;
+    height: 38px;
+    border-radius: 12px;
+  }
+  .lesson-picker-trigger {
+    max-width: 100%;
+  }
+  .topbar-inner {
+    padding: 10px 16px;
+  }
+  .workspace {
+    grid-template-columns: 1fr;
+  }
+  .source-panel {
+    position: static;
+    max-height: none;
+    padding: 22px;
+  }
+  .reading-card {
+    max-height: none;
+    overflow-y: visible;
+  }
+  .eval-columns,
+  .breakdown-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
