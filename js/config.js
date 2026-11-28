@@ -5,7 +5,7 @@
  */
 window.APP_CONFIG = {
   feedbackEndpoint: 'https://script.google.com/macros/s/AKfycbzSbDeymiNHi_r0CdShJrW18lg8MhgFHU4H9676M5VeUG6-yHSMWzgIgcyC0MRGfWgY3Q/exec',
-  youtubeGuideUrl: 'https://www.youtube.com/results?search_query=h%C6%B0%E1%BB%9Bng+d%E1%BA%ABn+l%E1%BA%A5y+Google+AI+Studio+API+Key',
+  youtubeGuideUrl: 'https://youtu.be/ng1Puexj3FI?si=kejALqETStcpzB3b&t=10',
   feedbackMaxImages: 2,
   feedbackMaxImageSizeKB: 1400,
   feedbackCooldownMs: 45000
